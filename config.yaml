@@ -1,0 +1,36 @@
+mode: dry_run  # Start in dry_run, switch to live after validation
+
+schedule:
+  work_start_hour: 8
+  work_end_hour: 17
+  timezone: "America/New_York"
+
+limits:
+  daily_send_cap: 15
+  outbound_interval_min: 20
+  outbound_interval_max: 40
+  inbox_poll_interval: 15
+  reply_delay_min: 30
+  reply_delay_max: 120
+  max_thread_depth: 5
+  dead_after_days: 30
+
+llm:
+  model: "claude-sonnet-4-20250514"
+
+discord:
+  webhook_url: "${DISCORD_WEBHOOK_URL}"  # Resolved from .env
+
+operator:
+  name: "Your Name"
+  email: "your.email@gmail.com"
+  shipping_address: "123 Main St, City, ST 12345"
+  interests:
+    - "running and fitness"
+    - "cybersecurity"
+    - "anime and gaming"
+    - "motorcycles"
+  tone_description: >
+    Casual, genuine, appreciative. Writes like a real person who
+    actually uses the product, not a marketer. Direct and concise.
+    Doesn't over-compliment or sound desperate.
